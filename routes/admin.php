@@ -1,19 +1,18 @@
 <?php
-
-use Content\App\Http\Controllers\Admin\FileController;
+ 
 use Illuminate\Support\Facades\Route;
-use Content\App\Http\Controllers\Admin\SitemapController;
-use Content\App\Http\Controllers\Admin\SeoController;
-use Content\App\Http\Controllers\Admin\PoliciesController;
-use Content\App\Http\Controllers\Admin\LayoutController;
-use Content\App\Http\Controllers\Admin\PageController;
-use Content\App\Http\Controllers\Admin\SettingsController;
+use Pages\App\Http\Controllers\Admin\SitemapController;
+use Pages\App\Http\Controllers\Admin\SeoController;
+use Pages\App\Http\Controllers\Admin\PoliciesController;
+use Pages\App\Http\Controllers\Admin\LayoutController;
+use Pages\App\Http\Controllers\Admin\PageController;
+use Pages\App\Http\Controllers\Admin\SettingsController;
 
 /**
  * Register admin routes
  */
 
-Route::middleware("throttle:third-party:content:admin")->group(function () {
+Route::middleware("throttle:third-party:pages:admin")->group(function () {
 
     Route::post('/pages/generate-sitemap', [PageController::class, 'generateSitemapFile'])->name('pages.generate-sitemap');
     Route::post('/pages/{page}/reset', [PageController::class, 'reset'])->name('pages.reset');
@@ -22,10 +21,6 @@ Route::middleware("throttle:third-party:content:admin")->group(function () {
 
     Route::get('layouts', [LayoutController::class, 'form'])->name('layouts.schema');
     Route::put('layouts', [LayoutController::class, 'update'])->name('layouts.update');
-    Route::get('policies', [PoliciesController::class, 'form'])->name('policies.schema');
-    Route::get('seo', [SeoController::class, 'form'])->name('seo.schema');
-
-    Route::resource('files', FileController::class)->only('index', 'store', 'destroy', 'update');
 
     Route::group([
         'prefix' => 'sitemaps',

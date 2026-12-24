@@ -1,7 +1,7 @@
 <?php
 
 /**
- * This file is part of the Content package.
+ * This file is part of the Pages package.
  *
  * Shared menu definitions used across the Elymod ecosystem.
  *
@@ -103,8 +103,8 @@ return [
 
             'content_admin' => [
                 'id' => 'content-admin',
-                'name' => 'Content Admin',
-                'route' => 'module.content.admin.admin.index',
+                'name' => 'Pages Admin',
+                'route' => 'module.pages.admin.admin.index',
                 'icon' => 'mdi mdi-store-cog',
 
                 // Strict permission.
@@ -125,8 +125,8 @@ return [
 
             'content_users' => [
                 'id' => 'content-users',
-                'name' => 'Content Users',
-                'route' => 'module.content.web.users.index',
+                'name' => 'Pages Users',
+                'route' => 'module.pages.web.users.index',
                 'icon' => 'mdi mdi-store-cog',
 
                 // No permission required.
@@ -147,8 +147,8 @@ return [
 
             'content-admin-app' => [
                 'id' => 'content-app',
-                'name' => 'Content',
-                'route' => 'module.content.admin.admin.index',
+                'name' => 'Pages',
+                'route' => 'module.pages.admin.admin.index',
                 'icon' => 'mdi mdi-store-cog',
 
                 // Strict permission.
@@ -169,8 +169,8 @@ return [
 
             /*'content-settings' => [
                 'id' => 'content-settings',
-                'name' => 'Content Settings',
-                'route' => 'module.content.admin.settings.index',
+                'name' => 'Pages Settings',
+                'route' => 'module.pages.admin.settings.index',
                 'icon' => 'mdi mdi-cog',
                 'service' => 'settings:content:view',
             ],*/
@@ -189,8 +189,8 @@ return [
 
             'content-settings' => [
                 'id' => 'content-settings',
-                'name' => 'Content Settings',
-                'route' => 'module.content.admin.settings.index',
+                'name' => 'Pages Settings',
+                'route' => 'module.pages.admin.settings.index',
                 'icon' => 'mdi mdi-cog',
                 'service' => 'settings:content:view',
             ],
@@ -201,21 +201,15 @@ return [
         'developers' => [
             "sitemap" => [
                 "name" => "Sitemap",
-                "route" => "module.content.admin.sitemaps.index",
+                "route" => "module.pages.admin.sitemaps.index",
                 "icon" => "mdi mdi-sitemap-outline",
                 "service" => "developer:content-seo"
             ],
             "page_creator" => [
                 "name" => "Pages",
-                "route" => "module.content.admin.pages.index",
+                "route" => "module.pages.admin.pages.index",
                 "icon" => "mdi mdi-hammer-wrench",
                 "service" => "developer:content-pages"
-            ],
-            "legal" => [
-                'name' => 'Policies',
-                'route' => 'module.content.admin.policies.terms-and-conditions',
-                'icon' => "mdi mdi-file-sign",
-                'service' => "administrator:settings",
             ],
         ],
 
@@ -293,8 +287,8 @@ return [
         /*
         [
             'id'       => 'content',
-            'name'     => 'Content',
-            'route'    => 'module.content.web.welcome',
+            'name'     => 'Pages',
+            'route'    => 'module.pages.web.welcome',
             'icon'     => 'mdi-store-cog',
             // Partial match.
             'service'  => 'settings:content',
@@ -309,7 +303,7 @@ return [
         [
             "id" => "list_of_pages",
             "name" => "List of pages",
-            "route" => "module.content.admin.sitemaps.index",
+            "route" => "module.pages.admin.sitemaps.index",
             "icon" => "mdi mdi-sitemap-outline",
             'service' => "developer:content-seo",
             "position" => 1
@@ -317,18 +311,18 @@ return [
         [
             "id" => "robot",
             "name" => "Robot",
-            "route" => "module.content.admin.sitemaps.robot.form",
+            "route" => "module.pages.admin.sitemaps.robot.form",
             "icon" => "mdi mdi-robot-angry-outline",
             'service' => "developer:content-seo",
             "position" => 2
         ]
     ],
 
-    "pages" => [
+    "pages_builder" => [
         [
             'id' => 'list_of_pages',
             'name' => 'List of pages',
-            'route' => 'module.content.admin.pages.index',
+            'route' => 'module.pages.admin.pages.index',
             'icon' => 'mdi mdi-file-document-outline',
             'service' => "developer:content-pages:view",
             "position" => 1
@@ -336,7 +330,7 @@ return [
         [
             'id' => 'layouts',
             'name' => 'Layouts',
-            'route' => 'module.content.admin.layouts.schema',
+            'route' => 'module.pages.admin.layouts.schema',
             'icon' => 'mdi mdi-file-document-outline',
             'service' => "developer:content-pages:view",
             "position" => 2
@@ -344,23 +338,15 @@ return [
         [
             'id' => 'static_pages',
             'name' => 'Static pages',
-            'route' => 'module.content.admin.seo.schema',
+            'route' => 'module.pages.admin.seo.schema',
             'icon' => 'mdi mdi-file-document-outline',
             'service' => "developer:content-pages:view",
             "position" => 3
         ],
         [
-            'id' => 'policies',
-            'name' => 'Policies',
-            'route' => 'module.content.admin.policies.schema',
-            'icon' => 'mdi mdi-file-document-outline',
-            'service' => "developer:content-pages:view",
-            "position" => 4
-        ],
-        [
             'id' => 'sitemap_urls',
             'name' => 'Sitemap URLs',
-            'route' => 'module.content.admin.sitemaps.index',
+            'route' => 'module.pages.admin.sitemaps.index',
             'icon' => 'mdi mdi-sitemap',
             'service' => 'developer:content-seo:view',
             "position" => 5
@@ -368,26 +354,10 @@ return [
         [
             'id' => 'robots_txt',
             'name' => 'Robots.txt',
-            'route' => 'module.content.admin.sitemaps.robot.form',
+            'route' => 'module.pages.admin.sitemaps.robot.form',
             'icon' => 'mdi mdi-robot',
             'service' => 'developer:content-seo:view',
             "position" => 6
-        ],
-        [
-            'id' => 'favicon',
-            'name' => 'Favicon',
-            'route' => 'module.content.admin.sitemaps.favicon.form',
-            'icon' => 'mdi mdi-upload-circle-outline',
-            'service' => 'developer:content-seo:view',
-            "position" => 7
-        ],
-         [
-            'id' => 'gallery',
-            'name' => 'Gallery',
-            'route' => 'module.content.admin.files.index',
-            'icon' => 'mdi mdi-upload-circle-outline',
-            'service' => 'developer:content-seo:view',
-            "position" => 8
         ],
     ]
 

@@ -31,7 +31,7 @@
             </div>
 
             <!-- Form -->
-            <form id="createPageForm" method="POST" action="{{ route('module.content.admin.pages.store') }}"
+            <form id="createPageForm" method="POST" action="{{ route('module.pages.admin.pages.store') }}"
                 class="p-6">
                 @csrf
 
@@ -62,7 +62,7 @@
                         </button>
                     </div>
 
-                    <!-- Tab Content -->
+                    <!-- Tab Pages -->
                     <div class="mt-4">
                         <!-- English -->
                         <div class="tab-content" data-tab="en">

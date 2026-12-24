@@ -1,6 +1,6 @@
 <?php
 
-namespace Content\Tests\Unit;
+namespace Pages\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace Content\App\Support;
+namespace Pages\App\Support;
 
 use Illuminate\Support\Str;
 

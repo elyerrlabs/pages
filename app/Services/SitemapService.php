@@ -1,12 +1,12 @@
 <?php
 
-namespace Content\App\Services;
+namespace Pages\App\Services;
 
 use RuntimeException;
-use Content\App\Support\SitemapIndex;
-use Content\App\Support\Sitemap;
+use Pages\App\Support\SitemapIndex;
+use Pages\App\Support\Sitemap;
 use Carbon\Carbon;
-use Content\Vendor\Spatie\Sitemap\Tags\Url;
+use Pages\Vendor\Spatie\Sitemap\Tags\Url;
 
 class SitemapService
 {
@@ -328,7 +328,7 @@ class SitemapService
         (new StorageSyncService("public"))->removeBackup('robots.txt');
 
 
-        $this->getOrUpdateContent(
+        $this->getOrUpdatePages(
             "public/robots.txt",
             "User-agent: *\nDisallow: /",
             true
@@ -338,16 +338,16 @@ class SitemapService
     /**
      * Get or update public file content
      * @param string $relativePath
-     * @param string $defaultContent
+     * @param string $defaultPages
      * @param bool $update
      * @return bool|string
      */
-    public function getOrUpdateContent(string $relativePath, string $defaultContent = '', bool $update = false, bool $saveBackup = false)
+    public function getOrUpdatePages(string $relativePath, string $defaultPages = '', bool $update = false, bool $saveBackup = false)
     {
         $path = base_path($relativePath);
 
         if (!file_exists($path) || $update) {
-            file_put_contents($path, $defaultContent);
+            file_put_contents($path, $defaultPages);
         }
 
         if ($saveBackup) {
@@ -359,16 +359,16 @@ class SitemapService
 
     /**
      * Ger or update custom sitemap content
-     * @param string $defaultContent
+     * @param string $defaultPages
      * @param bool $update
      * @return bool|string
      */
-    public function getOrUpdateCustomSitemap(string $defaultContent = '', bool $update = false)
+    public function getOrUpdateCustomSitemap(string $defaultPages = '', bool $update = false)
     {
         // Set real sitemap path 
         $relativePath = "public/sitemaps/" . $this->customSitemap;
 
-        $content = $defaultContent;
+        $content = $defaultPages;
 
         if (!file_exists(base_path($relativePath))) {
 
@@ -388,12 +388,12 @@ class SitemapService
         // Add custom sitemap page to the index map
         $this->manageSitemaIndex(str_replace('.xml', '', $this->customSitemap));
 
-        $fileContent = $this->getOrUpdateContent($relativePath, $content, $update);
+        $filePages = $this->getOrUpdatePages($relativePath, $content, $update);
 
         // Make backup after directory updated
         (new StorageSyncService('public/sitemaps'))->backup();
 
-        return $fileContent;
+        return $filePages;
     }
 
     /**

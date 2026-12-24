@@ -1,6 +1,6 @@
-# Content Module
+# Pages Module
 
-The **Content** module provides a complete content management layer for the platform. It centralizes page creation, SEO configuration, layouts, and search engine indexing while remaining fully integrated with Laravel and Blade.
+The **Pages** module provides a complete content management layer for the platform. It centralizes page creation, SEO configuration, layouts, and search engine indexing while remaining fully integrated with Laravel and Blade.
 
 Unlike traditional CMS solutions that replace Laravel's rendering engine, this module uses **Blade** as its native template engine, allowing developers to leverage the entire Laravel ecosystem without limitations.
 
@@ -61,7 +61,7 @@ Unlike traditional CMS solutions that replace Laravel's rendering engine, this m
 
 Most CMS platforms introduce their own template language or rendering engine.
 
-The Content module keeps everything inside Laravel, allowing developers to use:
+The Pages module keeps everything inside Laravel, allowing developers to use:
 
 * Blade Components
 * Blade Directives
@@ -97,7 +97,7 @@ It integrates seamlessly with the routing system, view engine, SEO services, and
 * Visual page editor
 * Page versioning
 * Media manager
-* Content blocks
+* Pages blocks
 * Navigation menus
 * Localization support
 * Revision history

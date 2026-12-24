@@ -1,6 +1,6 @@
 <?php
 
-namespace Content\App\Http\Controllers\Admin;
+namespace Pages\App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Web\Admin\Setting\SettingController as Controller;
 
@@ -19,7 +19,7 @@ final class SettingsController extends Controller
      */
     public function index()
     {
-        return view("Content::settings.parts.general");
+        return view("Pages::settings.parts.general");
     }
 
 }

@@ -1,14 +1,15 @@
 <?php
 
-namespace Content\App\Http\Controllers\Admin;
+namespace Pages\App\Http\Controllers\Admin;
 
 use App\Http\Controllers\WebController;
-use Content\App\Jobs\SitemapIndexJob;
-use Content\App\Services\PageService;
+use Pages\App\Jobs\SitemapIndexJob;
+use Pages\App\Services\PageService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
-use Content\App\Models\Page;
-use Content\App\Rules\UniqueTranslation;
+use Pages\App\Models\Page;
+use Pages\App\Repositories\PageRepository;
+use Pages\App\Rules\UniqueTranslation;
 
 final class PageController extends WebController
 {
@@ -32,8 +33,8 @@ final class PageController extends WebController
         $pages = $this->pageService->search($request);
         $pages = $pages->orderBy('updated_at', 'desc')->paginate(15);
 
-        return view('Content::admin.pages.pages', compact('pages'), [
-            'routes' => resolveInertiaRoutes(config('menus.pages'))
+        return view('Pages::admin.pages.pages', compact('pages'), [
+            'routes' => resolveInertiaRoutes(config('menus.pages_builder'))
         ]);
     }
 
@@ -50,7 +51,7 @@ final class PageController extends WebController
             'name' => ['required', new UniqueTranslation(new Page())],
             'slug' => [
                 function ($attribute, $value, $fail) use ($pageId) {
-                    $query = DB::table('content_pages');
+                    $query = app(PageRepository::class)->query();
 
                     if ($pageId) {
                         $query->where('id', '!=', $pageId);
@@ -80,7 +81,7 @@ final class PageController extends WebController
 
         $page = $this->pageService->create($request->toArray());
 
-        return redirect()->route('module.content.admin.pages.edit', ['page' => $page->id])->with('status', __('Page creation successfully'));
+        return redirect()->route('module.pages.admin.pages.edit', ['page' => $page->id])->with('status', __('Page creation successfully'));
     }
 
     /**
@@ -111,9 +112,9 @@ final class PageController extends WebController
     {
         $page = $this->pageService->edit($id);
 
-        return view('Content::admin.pages.edit', compact('page'), [
-            'routes' => resolveInertiaRoutes(config('menus.pages')),
-            'edit' => route("module.content.admin.pages.edit", [
+        return view('Pages::admin.pages.edit', compact('page'), [
+            'routes' => resolveInertiaRoutes(config('menus.pages_builder')),
+            'edit' => route("module.pages.admin.pages.edit", [
                 'page' => $page->id
             ])
         ]);
@@ -174,7 +175,7 @@ final class PageController extends WebController
     {
         $this->pageService->delete($id);
 
-        return redirect()->route('module.content.admin.pages.index')->with('status', __('Page deleted successfully'));
+        return redirect()->route('module.pages.admin.pages.index')->with('status', __('Page deleted successfully'));
     }
 
     /**
@@ -197,7 +198,7 @@ final class PageController extends WebController
     {
         $this->pageService->reset($id);
 
-        return redirect()->route('module.content.admin.pages.edit', ['page' => $id])
+        return redirect()->route('module.pages.admin.pages.edit', ['page' => $id])
             ->with('status', __('Page reseted successfully'));
     }
 }

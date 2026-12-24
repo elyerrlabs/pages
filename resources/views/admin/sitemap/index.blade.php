@@ -13,7 +13,7 @@
                     {{ __('Manage and optimize your website sitemap for SEO') }}</p>
             </div>
             <div class="flex gap-3">
-                <form method="POST" action="{{ route('module.content.admin.sitemaps.reset') }}"
+                <form method="POST" action="{{ route('module.pages.admin.sitemaps.reset') }}"
                     onsubmit="return confirm('{{ __('Are you sure you want to reset the sitemap? This action cannot be undone and all URLs will be permanently deleted.') }}')">
                     @csrf
                     @method('DELETE')
@@ -32,9 +32,9 @@
                 {{ __('Add URL Manually') }}
             </h3>
 
-            <form method="POST" action="{{ route('module.content.admin.sitemaps.store') }}" id="addUrlForm">
+            <form method="POST" action="{{ route('module.pages.admin.sitemaps.store') }}" id="addUrlForm">
                 @csrf
-                <x-content-editor label="{{ __('Edit custom sitemap') }}" content="{{ $content }}"
+                <x-pages-editor label="{{ __('Edit custom sitemap') }}" content="{{ $content }}"
                     preview="{{ false }}" jodit="{{ false }}" name="content" lang="html" />
 
                 <div class="flex justify-end p-4 m-4">

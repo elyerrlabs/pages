@@ -1,9 +1,9 @@
 <?php
 
-namespace Content\App\Http\Controllers\web;
+namespace Pages\App\Http\Controllers\web;
 
 use App\Http\Controllers\WebController;
-use Content\App\Services\PageService;
+use Pages\App\Services\PageService;
 
 class PageController extends WebController
 {

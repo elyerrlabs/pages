@@ -1,5 +1,5 @@
 {
-  "name": "elyerr/content",
+  "name": "elyerr/pages",
   "type": "project",
   "version": "v1.0.0",
   "license": "MIT",
@@ -8,23 +8,23 @@
       "name": "Elvis Yerel Roman Concha",
       "email": "yerel9212@yahoo.es",
       "role": "owner",
-      "homepage": "https://github.com/elyerrlabs/content"
+      "homepage": "https://github.com/elyerrlabs/pages"
     }
   ],
   "autoload": {
     "psr-4": {
-      "Content\\App\\": "app/",
-      "Content\\Database\\Factories\\": "database/factories/",
-      "Content\\Database\\Seeders\\": "database/seeders/",
-      "Content\\Tests\\": "tests/"
+      "Pages\\App\\": "app/",
+      "Pages\\Database\\Factories\\": "database/factories/",
+      "Pages\\Database\\Seeders\\": "database/seeders/",
+      "Pages\\Tests\\": "tests/"
     }
   },
   "extra": {
     "laravel": {
       "providers": [
-        "Content\\App\\Providers\\ElyscopeServiceProvider",
-        "Content\\App\\Providers\\ModuleServiceProvider",
-        "Content\\App\\Providers\\RouteServiceProvider"
+        "Pages\\App\\Providers\\ElyscopeServiceProvider",
+        "Pages\\App\\Providers\\ModuleServiceProvider",
+        "Pages\\App\\Providers\\RouteServiceProvider"
       ]
     }
   },

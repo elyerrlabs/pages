@@ -1,16 +1,16 @@
 <?php
 
-namespace Content\App\Models;
+namespace Pages\App\Models;
 
 use App\Contracts\Translatable;
 use App\Support\HasTranslation;
-use Content\App\Models\Master;
+use Pages\App\Models\Master;
 
 class Page extends Master implements Translatable
 {
     use HasTranslation;
     
-    public $table = 'content_pages';
+    public $table = 'pages_blade_templates';
 
     protected $fillable = [
         'name',
@@ -18,7 +18,8 @@ class Page extends Master implements Translatable
         'path',
         'is_published',
         'is_draft',
-        'index'
+        'index',
+        'user_id'
     ];
 
     /**

@@ -8,7 +8,7 @@ echo '<' . '?' . 'xml-stylesheet type="text/xsl" href="' . e($stylesheetUrl) . '
 @endif
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 @foreach($tags as $tag)
-    @include('Content::sitemap.sitemapIndex.' . $tag->getType())
+    @include('Pages::sitemap.sitemapIndex.' . $tag->getType())
 @endforeach
 </sitemapindex>
 <?php 

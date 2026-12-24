@@ -1,8 +1,8 @@
 <?php
 
-namespace Content\App\Console\Commands;
+namespace Pages\App\Console\Commands;
 
-use Content\App\Services\SitemapService;
+use Pages\App\Services\SitemapService;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;

@@ -1,10 +1,10 @@
 <?php
 
-namespace Content\App\Providers;
+namespace Pages\App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Log;
-use Content\App\Support\Module;
+use Pages\App\Support\Module;
 use RuntimeException;
 
 class ElyscopeServiceProvider extends ServiceProvider

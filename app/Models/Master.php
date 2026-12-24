@@ -1,6 +1,6 @@
 <?php
 
-namespace Content\App\Models;
+namespace Pages\App\Models;
 
 use Elyerr\ApiResponse\Assets\Asset;
 use Illuminate\Database\Eloquent\Model;

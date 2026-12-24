@@ -23,7 +23,7 @@
 
         @php
             $routes = [
-                'module.content.admin.settings.index' => [
+                'module.pages.admin.settings.index' => [
                     'icon' => 'mdi-cog-outline',
                     'label' => __('File System'),
                 ],

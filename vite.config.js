@@ -6,7 +6,7 @@ import monacoEditorEsmPlugin from 'vite-plugin-monaco-editor-esm';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-    base: '/third-party/content/build/',
+    base: '/third-party/pages/build/',
     server: {
         watch: {
             ignored: [

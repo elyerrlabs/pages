@@ -1,11 +1,11 @@
 <?php
 
-namespace Content\App\Services;
+namespace Pages\App\Services;
 
 use Elyerr\ApiResponse\Exceptions\ReportError;
-use Content\App\Models\Page;
-use Content\App\Services\SitemapService;
-use Content\App\Repositories\PageRepository;
+use Pages\App\Models\Page;
+use Pages\App\Services\SitemapService;
+use Pages\App\Repositories\PageRepository;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
@@ -283,7 +283,8 @@ final class PageService
                 'path' => $data['path'],
                 'is_draft' => true,
                 'is_published' => false,
-                'index' => false
+                'index' => false,
+                'user_id' => request()->user()->id
             ]);
 
             // Create files for published directory
@@ -584,7 +585,7 @@ final class PageService
      */
     public function renderDraftError($e, $page)
     {
-        return response()->view('Content::errors.builder', [
+        return response()->view('Pages::errors.builder', [
             'message' => $e->getMessage(),
             'file' => $e->getFile(),
             'line' => $e->getLine(),

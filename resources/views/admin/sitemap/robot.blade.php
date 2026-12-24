@@ -7,7 +7,7 @@
         'blockAll' => "# Block all search engines\n# Domain: {$currentDomain}\n\nUser-agent: *\nDisallow: /\n\n# Sitemap location\nSitemap: {$sitemapUrl}",
     ];
 
-    $editorContent = old(
+    $editorPages = old(
         'content',
         $content ??
             "# Default robots.txt configuration\n# Generated for: {$currentDomain}\n\nUser-agent: *\nAllow: /\n\n# Sitemap location\nSitemap: {$sitemapUrl}",
@@ -82,15 +82,15 @@
             <div class="mb-6">
                 <div class="flex items-center justify-between mb-4">
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                        {{ __('Robots.txt File Content') }}
+                        {{ __('Robots.txt File Pages') }}
                     </label>
                 </div>
 
-                <form method="POST" action="{{ route('module.content.admin.sitemaps.robot.update') }}" id="robotForm">
+                <form method="POST" action="{{ route('module.pages.admin.sitemaps.robot.update') }}" id="robotForm">
                     @csrf
                     <textarea id="editor"
                         class="min-h-[500px] w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white font-mono focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                        name="content">{{ $editorContent }}</textarea>
+                        name="content">{{ $editorPages }}</textarea>
                     @error('content')
                         <p class="text-xs text-red-600 dark:text-red-400 mt-1">{{ $message }}</p>
                     @enderror
@@ -182,17 +182,17 @@
                     'use strict';
 
                     const templates = @json($templates);
-                    const defaultTemplate = @json($editorContent);
+                    const defaultTemplate = @json($editorPages);
 
                     // Función para establecer el contenido del editor
-                    function setEditorContent(content) {
+                    function setEditorPages(content) {
                         $('#editor').val(content);
                     }
 
                     // Función para aplicar plantilla
                     function applyTemplate(templateKey) {
                         if (templates[templateKey]) {
-                            setEditorContent(templates[templateKey]);
+                            setEditorPages(templates[templateKey]);
                         }
                     }
 
@@ -215,7 +215,7 @@
                         // Reset button
                         $('#resetDefaultBtn').on('click', function(e) {
                             e.preventDefault();
-                            setEditorContent(defaultTemplate);
+                            setEditorPages(defaultTemplate);
                         });
                     });
 

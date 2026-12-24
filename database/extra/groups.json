@@ -14,7 +14,7 @@
     "description": "Environment for developers to build, test, and deploy applications.",
     "services": [
       {
-        "name": "Content Pages",
+        "name": "Pages Pages",
         "description": "Page generator",
         "actions": [
           {
@@ -55,7 +55,7 @@
         ]
       },
       {
-        "name": "Content Seo",
+        "name": "Pages Seo",
         "description": "Improves your website's visibility on search engines.",
         "actions": [
           {

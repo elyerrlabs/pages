@@ -390,7 +390,7 @@ const initializeMonacoEditor = async (theme = "light") => {
         });
 
         // Sincroniza Monaco → Jodit + v-model + Preview
-        monacoEditor.onDidChangeModelContent(() => {
+        monacoEditor.onDidChangeModelPages(() => {
             const value = monacoEditor.getValue();
             if (joditEditor && joditEditor.value !== value) {
                 joditEditor.value = value;
@@ -460,9 +460,9 @@ const formatHTML = () => {
 };
 
 const copyHTML = () => {
-    const htmlContent = joditEditor?.value || props.modelValue;
+    const htmlPages = joditEditor?.value || props.modelValue;
     navigator.clipboard
-        .writeText(htmlContent)
+        .writeText(htmlPages)
         .then(() => window.$notify?.success(__("Copied to clipboard!")))
         .catch((err) => window.$notify?.error(err));
 };

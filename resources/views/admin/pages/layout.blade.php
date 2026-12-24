@@ -32,17 +32,9 @@
 
                 <!-- Layout selector -->
                 <div class="px-6 pt-4 pb-3 border-b border-gray-100 dark:border-gray-700">
-                    <div class="flex flex-wrap items-center gap-1.5">
-                        <a href="{{ route('module.content.admin.layouts.schema', ['layout' => 'footer']) }}"
-                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150
-                            {{ request('layout', 'footer') === 'footer'
-                                ? 'bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-400 ring-1 ring-blue-200 dark:ring-blue-800'
-                                : 'text-gray-600 hover:bg-gray-50 dark:text-gray-400 dark:hover:bg-gray-700/50' }}">
-                            <i class="mdi mdi-page-layout-footer text-sm"></i>
-                            {{ __('Footer') }}
-                        </a>
+                    <div class="flex flex-wrap items-center gap-1.5"> 
 
-                        <a href="{{ route('module.content.admin.layouts.schema', ['layout' => 'header']) }}"
+                        <a href="{{ route('module.pages.admin.layouts.schema', ['layout' => 'header']) }}"
                             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150
                             {{ request('layout') === 'header'
                                 ? 'bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-400 ring-1 ring-blue-200 dark:ring-blue-800'
@@ -51,46 +43,19 @@
                             {{ __('Header') }}
                         </a>
 
-                        <a href="{{ route('module.content.admin.layouts.schema', ['layout' => 'schema']) }}"
+                        <a href="{{ route('module.pages.admin.layouts.schema', ['layout' => 'schema']) }}"
                             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150
                             {{ request('layout') === 'schema'
                                 ? 'bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-400 ring-1 ring-blue-200 dark:ring-blue-800'
                                 : 'text-gray-600 hover:bg-gray-50 dark:text-gray-400 dark:hover:bg-gray-700/50' }}">
                             <i class="mdi mdi-code-braces text-sm"></i>
                             {{ __('Schema') }}
-                        </a>
-
-                        <a href="{{ route('module.content.admin.layouts.schema', ['layout' => 'favicon']) }}"
-                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150
-                            {{ request('layout') === 'favicon'
-                                ? 'bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-400 ring-1 ring-blue-200 dark:ring-blue-800'
-                                : 'text-gray-600 hover:bg-gray-50 dark:text-gray-400 dark:hover:bg-gray-700/50' }}">
-                            <i class="mdi mdi-image-outline text-sm"></i>
-                            {{ __('Favicon') }}
-                        </a>
-
-                        <a href="{{ route('module.content.admin.layouts.schema', ['layout' => 'privacy']) }}"
-                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150
-                            {{ request('layout') === 'privacy'
-                                ? 'bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-400 ring-1 ring-blue-200 dark:ring-blue-800'
-                                : 'text-gray-600 hover:bg-gray-50 dark:text-gray-400 dark:hover:bg-gray-700/50' }}">
-                            <i class="mdi mdi-shield-outline text-sm"></i>
-                            {{ __('Privacy Modal') }}
-                        </a>
-
-                        <a href="{{ route('module.content.admin.layouts.schema', ['layout' => 'fonts']) }}"
-                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150
-                            {{ request('layout') === 'fonts'
-                                ? 'bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-400 ring-1 ring-blue-200 dark:ring-blue-800'
-                                : 'text-gray-600 hover:bg-gray-50 dark:text-gray-400 dark:hover:bg-gray-700/50' }}">
-                            <i class="mdi mdi-format-font text-sm"></i>
-                            {{ __('Fonts') }}
-                        </a>
+                        </a> 
                     </div>
                 </div>
 
                 <!-- Editor form -->
-                <form method="POST" action="{{ route('module.content.admin.layouts.update') }}" class="space-y-4">
+                <form method="POST" action="{{ route('module.pages.admin.layouts.update') }}" class="space-y-4">
                     @csrf
                     @method('PUT')
                     <input type="hidden" name="layout" value="{{ request('layout', 'footer') }}">
@@ -114,7 +79,7 @@
                             </button>
                         </div>
 
-                        <x-content-editor label="" content="{{ $content }}" preview="{{ false }}"
+                        <x-pages-editor label="" content="{{ $content }}" preview="{{ false }}"
                             jodit="{{ false }}" name="content" lang="php"
                             class="rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm focus:ring-1 focus:ring-blue-500" />
                     </div>

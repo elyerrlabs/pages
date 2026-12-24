@@ -108,7 +108,7 @@ const props = defineProps({
         default: false,
     },
 
-    // Content
+    // Pages
     label: {
         type: String,
         default: "",

@@ -10,7 +10,7 @@
                     </div>
                     <div>
                         <h3 class="text-gray-900 dark:text-white font-bold text-lg">Page Builder</h3>
-                        <p class="text-gray-500 dark:text-gray-400 text-xs">Dynamic Content Constructor</p>
+                        <p class="text-gray-500 dark:text-gray-400 text-xs">Dynamic Pages Constructor</p>
                     </div>
                 </div>
                 <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">

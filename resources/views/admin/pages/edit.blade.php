@@ -53,12 +53,12 @@
                         {{ __('Reset') }}
                     </button>
 
-                    <form id="resetForm" action="{{ route('module.content.admin.pages.reset', ['page' => $page->id]) }}"
+                    <form id="resetForm" action="{{ route('module.pages.admin.pages.reset', ['page' => $page->id]) }}"
                         method="POST" style="display: none;">
                         @csrf
                     </form>
 
-                    <a href="{{ route('module.content.admin.pages.index') }}"
+                    <a href="{{ route('module.pages.admin.pages.index') }}"
                         class="inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 shadow-sm transition hover:border-blue-500 hover:text-blue-600 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:border-blue-400 dark:hover:text-blue-400">
                         <i class="mdi mdi-arrow-left mr-2 text-lg"></i>
                         {{ __('Back to pages') }}
@@ -66,7 +66,7 @@
                 </div>
             </div>
 
-            <form method="POST" action="{{ route('module.content.admin.pages.update', $page->id) }}" class="space-y-6">
+            <form method="POST" action="{{ route('module.pages.admin.pages.update', $page->id) }}" class="space-y-6">
                 @csrf
                 @method('PUT')
 
@@ -82,7 +82,7 @@
                             </p>
                         </div>
                         <div>
-                            <a href="{{ route('module.content.admin.pages.show', $page->id) . "?lang=$currentLang" }}"
+                            <a href="{{ route('module.pages.admin.pages.show', $page->id) . "?lang=$currentLang" }}"
                                 target="_blank"
                                 class="inline-flex bg-blue-700 items-center justify-center rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-700 shadow-sm transition hover:border-blue-500 hover:text-blue-600 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:border-blue-400 dark:hover:text-blue-400">
                                 <i class="mdi mdi-arrow-right mr-2 text-lg"></i>
@@ -213,7 +213,7 @@
                             class="mdi mdi-chevron-down text-2xl text-gray-400 transition-transform duration-200"></i>
                     </button>
 
-                    <div id="translationsContent" style="display: none;" class="px-6 py-6 space-y-4">
+                    <div id="translationsPages" style="display: none;" class="px-6 py-6 space-y-4">
                         {{-- Español --}}
                         <div
                             class="grid grid-cols-2 gap-6 p-4 bg-blue-50 dark:bg-blue-900/10 rounded-xl border border-blue-200 dark:border-blue-800/30">
@@ -283,7 +283,7 @@
                     </div>
 
                     <div class="px-6 py-6">
-                        <x-content-editor label="{{ __('Edit content') }}" content="{{ $page->content }}"
+                        <x-pages-editor label="{{ __('Edit content') }}" content="{{ $page->content }}"
                             preview="{{ false }}" jodit="{{ false }}" name="content"
                             lang="php" />
                     </div>
@@ -291,7 +291,7 @@
 
                 {{-- Botones de acción --}}
                 <div class="flex items-center justify-end gap-3">
-                    <a href="{{ route('module.content.admin.pages.index') }}"
+                    <a href="{{ route('module.pages.admin.pages.index') }}"
                         class="inline-flex items-center rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 shadow-sm transition hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700">
                         {{ __('Cancel') }}
                     </a>
@@ -328,13 +328,13 @@
 
         // Toggle traducciones con animación
         $('#toggleTranslations').on('click', function() {
-            $('#translationsContent').slideToggle(200);
+            $('#translationsPages').slideToggle(200);
             $('#toggleIcon').toggleClass('rotate-180');
         });
 
         // Abrir traducciones si hay errores en campos traducidos
         @if ($errors->has('name_es') || $errors->has('slug_es') || $errors->has('name_fr') || $errors->has('slug_fr'))
-            $('#translationsContent').show();
+            $('#translationsPages').show();
             $('#toggleIcon').addClass('rotate-180');
         @endif
     });

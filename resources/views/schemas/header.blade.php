@@ -56,14 +56,7 @@
                             class="block text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 font-medium px-4 py-3">
                             <span class="mdi mdi-account-plus-outline"></span> {{ __('Register') }}
                         </a>
-                    @endif
-
-                    @if (Route::has('transaction.plans.index'))
-                        <a href="{{ route('transaction.plans.index') }}"
-                            class="block text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 font-medium px-4 py-3">
-                            {{ __('Subscriptions') }}
-                        </a>
-                    @endif
+                    @endif 
                 @endguest
             </div>
         </div>

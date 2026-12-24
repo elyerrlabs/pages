@@ -1,6 +1,6 @@
 <?php
 /**
- * This file is part of the Content package.
+ * This file is part of the Pages package.
  *
  * It defines configuration flags used to enable or disable
  * specific routes or services at runtime.

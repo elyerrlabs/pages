@@ -1,9 +1,9 @@
 <?php
 
-namespace Content\App\Http\Controllers\Admin;
+namespace Pages\App\Http\Controllers\Admin;
 
 use App\Http\Controllers\WebController;
-use Content\App\Services\SitemapService;
+use Pages\App\Services\SitemapService;
 use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
 
@@ -31,8 +31,8 @@ final class SitemapController extends WebController
     {
         $content = $this->sitemapService->getOrUpdateCustomSitemap();
 
-        return view('Content::admin.sitemap.index', compact('content'), [
-            'routes' => resolveInertiaRoutes(config('menus.pages'))
+        return view('Pages::admin.sitemap.index', compact('content'), [
+            'routes' => resolveInertiaRoutes(config('menus.pages_builder'))
         ]);
     }
 
@@ -66,13 +66,13 @@ final class SitemapController extends WebController
      */
     public function robotForm()
     {
-        $content = $this->sitemapService->getOrUpdateContent(
+        $content = $this->sitemapService->getOrUpdatePages(
             'public/robots.txt',
             "User-agent: *\nDisallow: /"
         );
 
-        return view('Content::admin.sitemap.robot', compact('content'), [
-            'routes' => resolveInertiaRoutes(config('menus.pages'))
+        return view('Pages::admin.sitemap.robot', compact('content'), [
+            'routes' => resolveInertiaRoutes(config('menus.pages_builder'))
         ]);
     }
 
@@ -87,14 +87,14 @@ final class SitemapController extends WebController
             'content' => 'required',
         ]);
 
-        $this->sitemapService->getOrUpdateContent(
+        $this->sitemapService->getOrUpdatePages(
             'public/robots.txt',
             $request->input('content'),
             true,
             true
         );
 
-        return redirect()->back()->with('status', __('Content updated successfully'));
+        return redirect()->back()->with('status', __('Pages updated successfully'));
     }
 
 }

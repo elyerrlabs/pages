@@ -139,7 +139,7 @@
 
         // Tabs
         const tabs = root.querySelectorAll(".tab-btn");
-        const tabContents = root.querySelectorAll(".tab-content");
+        const tabPagess = root.querySelectorAll(".tab-content");
 
         const editorEl = root.querySelector("#editor");
         const previewEl = root.querySelector("#preview");
@@ -164,7 +164,7 @@
         }
 
         function switchTab(tabId) {
-            tabContents.forEach(tc => tc.classList.add("hidden"));
+            tabPagess.forEach(tc => tc.classList.add("hidden"));
             root.querySelector(`#${tabId}-tab`)?.classList.remove("hidden");
 
             tabs.forEach(t => t.classList.remove(
@@ -408,7 +408,7 @@
                 languageSelector.value = config.lang;
             }
 
-            monacoEditor.onDidChangeModelContent(() => {
+            monacoEditor.onDidChangeModelPages(() => {
                 const value = monacoEditor.getValue();
 
                 if (joditEditor && joditEditor.value !== value) {
@@ -465,11 +465,11 @@
         }
 
         function copyHTML() {
-            const htmlContent = joditEditor ? joditEditor.value : editorEl?.value;
+            const htmlPages = joditEditor ? joditEditor.value : editorEl?.value;
 
-            if (!htmlContent) return;
+            if (!htmlPages) return;
 
-            navigator.clipboard.writeText(htmlContent).then(() => {
+            navigator.clipboard.writeText(htmlPages).then(() => {
                 // Optional: Show temporary success message
                 const originalText = btnCopy.innerHTML;
                 btnCopy.innerHTML = '<i class="fas fa-check mr-1"></i>Copied!';

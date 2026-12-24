@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Route;
  * Register routes API
  */
 
-Route::middleware(["throttle:third-party:content:api"])->group(function () {
+Route::middleware(["throttle:third-party:pages:api"])->group(function () {
 
     Route::group([
         'prefix' => 'admin',

@@ -1,7 +1,7 @@
 <?php
 
-namespace Content\App\Repositories;
-use Content\App\Models\Page;
+namespace Pages\App\Repositories;
+use Pages\App\Models\Page;
 
 final class PageRepository
 {

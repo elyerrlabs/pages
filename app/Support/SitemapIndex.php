@@ -1,8 +1,8 @@
 <?php
 
-namespace Content\App\Support;
+namespace Pages\App\Support;
 
-final class SitemapIndex extends \Content\Vendor\Spatie\Sitemap\SitemapIndex
+final class SitemapIndex extends \Pages\Vendor\Spatie\Sitemap\SitemapIndex
 {
 
     /**
@@ -14,7 +14,7 @@ final class SitemapIndex extends \Content\Vendor\Spatie\Sitemap\SitemapIndex
         $tags = $this->tags;
         $stylesheetUrl = $this->stylesheetUrl;
 
-        return view('Content::sitemap.sitemapIndex.index')
+        return view('Pages::sitemap.sitemapIndex.index')
             ->with(compact('tags', 'stylesheetUrl'))
             ->render();
     }

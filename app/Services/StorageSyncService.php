@@ -1,6 +1,6 @@
 <?php
 
-namespace Content\App\Services;
+namespace Pages\App\Services;
 
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
@@ -22,8 +22,8 @@ final class StorageSyncService
     public function __construct(string $path)
     {
         $this->path = $path;
-
-        $this->storage = Storage::disk(config('filesystems.backups', 'content_local'));
+        
+        $this->storage = Storage::disk(config('filesystems.pages_backups', 'pages_local'));
     }
 
     /**

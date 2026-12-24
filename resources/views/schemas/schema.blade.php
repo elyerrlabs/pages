@@ -1,4 +1,4 @@
-@extends('Content::layouts.template')
+@extends('Pages::layouts.template')
 
 @push('head')
     <title>{{ config('app.name', 'Oauth2 Passport Server') }}</title>

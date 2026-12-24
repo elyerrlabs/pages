@@ -1,9 +1,9 @@
 <?php
 
-namespace Content\App\Http\Controllers\Admin;
+namespace Pages\App\Http\Controllers\Admin;
 
 use Illuminate\Http\Request;
-use Content\App\Services\PageService;
+use Pages\App\Services\PageService;
 use App\Http\Controllers\WebController;
 class LayoutController extends WebController
 {
@@ -26,18 +26,18 @@ class LayoutController extends WebController
     public function form(Request $request)
     {
         if (!$request->has('layout')) {
-            return redirect()->route('module.content.admin.layouts.schema', [
+            return redirect()->route('module.pages.admin.layouts.schema', [
                 'layout' => 'schema'
             ]);
         }
 
-        $routes = resolveInertiaRoutes(config('menus.pages'));
+        $routes = resolveInertiaRoutes(config('menus.pages_builder'));
 
         $layout = $request->input('layout');
 
         $content = $this->pageService->loadLayout($layout);
 
-        return view('Content::admin.pages.layout', compact('content', 'layout', 'routes'));
+        return view('Pages::admin.pages.layout', compact('content', 'layout', 'routes'));
     }
 
 

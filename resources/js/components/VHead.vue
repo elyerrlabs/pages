@@ -45,7 +45,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 </div>
             </div>
 
-            <!-- Bottom Slot for Tabs or Extra Content -->
+            <!-- Bottom Slot for Tabs or Extra Pages -->
             <div v-if="$slots.bottom" class="mt-4 -mb-1">
                 <slot name="bottom"></slot>
             </div>

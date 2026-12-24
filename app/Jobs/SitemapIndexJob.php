@@ -1,11 +1,11 @@
 <?php
 
-namespace Content\App\Jobs;
+namespace Pages\App\Jobs;
 
 
 
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Content\App\Services\PageService;
+use Pages\App\Services\PageService;
 use Illuminate\Foundation\Queue\Queueable;
 
 class SitemapIndexJob implements ShouldQueue

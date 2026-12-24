@@ -90,7 +90,7 @@
         const nameEl = document.getElementById('deletePageName');
         const slugEl = document.getElementById('deletePageSlug');
 
-        const routeTemplate = @json(route('module.content.admin.pages.destroy', ':id'));
+        const routeTemplate = @json(route('module.pages.admin.pages.destroy', ':id'));
 
         // Abrir modal
         document.querySelectorAll('[data-delete-button]').forEach(btn => {
@@ -99,8 +99,8 @@
                 const name = btn.dataset.name;
                 const slug = btn.dataset.slug;
 
-                nameEl.textContent = name;
-                slugEl.textContent = slug ? `Slug: ${slug}` : '';
+                nameEl.textPages = name;
+                slugEl.textPages = slug ? `Slug: ${slug}` : '';
 
                 form.action = routeTemplate.replace(':id', id);
 

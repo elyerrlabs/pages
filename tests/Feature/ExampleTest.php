@@ -1,9 +1,9 @@
 <?php
 
-namespace Content\Tests\Feature;
+namespace Pages\Tests\Feature;
 
 // use Illuminate\Foundation\Testing\RefreshDatabase;
-use Content\Tests\TestCase;
+use Pages\Tests\TestCase;
 
 class ExampleTest extends TestCase
 {

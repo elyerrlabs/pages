@@ -11,7 +11,7 @@
  *   third-party:{moduleName}:{rate_limit_name}
  *
  * Example:
- *   throttle:third-party:content:web
+ *   throttle:third-party:pages:web
  *
  * Module developers can review existing modules to see
  * real-world usage examples.

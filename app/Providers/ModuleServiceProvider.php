@@ -1,8 +1,8 @@
 <?php
 
-namespace Content\App\Providers;
+namespace Pages\App\Providers;
 
-use Content\App\Support\Module;
+use Pages\App\Support\Module;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Blade;

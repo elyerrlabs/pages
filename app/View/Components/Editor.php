@@ -1,6 +1,6 @@
 <?php
 
-namespace Content\App\View\Components;
+namespace Pages\App\View\Components;
 
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -96,6 +96,6 @@ class Editor extends Component
      */
     public function render(): View|Closure|string
     {
-        return view('Content::components.editor');
+        return view('Pages::components.editor');
     }
 }

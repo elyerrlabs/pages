@@ -4,16 +4,16 @@ return [
 
     'disks' => [
 
-        'content_local' => [
+        'pages_local' => [
             'driver' => 'local',
-            'root' => storage_path('app/content'),
+            'root' => storage_path('app/pages'),
             'serve' => false,
             'visibility' => 'private',
             'throw' => false,
             'report' => false,
         ],
 
-        'content_s3' => [
+        'pages_s3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),
             'secret' => env('AWS_SECRET_ACCESS_KEY'),
@@ -25,10 +25,19 @@ return [
             'throw' => false,
             'report' => false,
         ],
+
+        'pages_backups' => [
+            'driver' => 'local',
+            'root' => storage_path('app/backups'),
+            'serve' => false,
+            'visibility' => 'private',
+            'throw' => false,
+            'report' => false,
+        ],
     ],
 
     'links' => [
-        public_path('storage') => storage_path('app/content'),
+        public_path('storage') => storage_path('app/pages'),
     ],
 
 ];

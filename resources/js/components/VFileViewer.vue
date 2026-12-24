@@ -71,7 +71,7 @@
           </div>
         </div>
 
-        <!-- Gallery Content -->
+        <!-- Gallery Pages -->
         <div v-if="filteredFiles.length > 0">
           <!-- Grid View -->
           <div

@@ -69,7 +69,7 @@
                 </p>
             </div>
 
-            <!-- Main Content Grid -->
+            <!-- Main Pages Grid -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
                 <!-- Left Column: Stats & Info -->
                 <div class="lg:col-span-2 space-y-6">
@@ -455,7 +455,7 @@
                                     <h3
                                         class="text-lg font-medium text-gray-700 dark:text-gray-200"
                                     >
-                                        {{ __("Modal Content") }}
+                                        {{ __("Modal Pages") }}
                                     </h3>
                                     <p class="text-gray-600 dark:text-gray-300">
                                         {{

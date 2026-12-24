@@ -16,7 +16,7 @@
     @if (!is_null($tag->priority))
         <priority>{{ number_format($tag->priority, 1) }}</priority>
     @endif
-    @each('Content::sitemap.image', $tag->images, 'image')
-    @each('Content::sitemap.video', $tag->videos, 'video')
-    @each('Content::sitemap.news', $tag->news, 'news')
+    @each('Pages::sitemap.image', $tag->images, 'image')
+    @each('Pages::sitemap.video', $tag->videos, 'video')
+    @each('Pages::sitemap.news', $tag->news, 'news')
 </url>

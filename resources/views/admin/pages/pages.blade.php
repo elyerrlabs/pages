@@ -16,7 +16,7 @@
                     </p>
                 </div>
                 <div class="flex gap-3">
-                    <form action="{{ route('module.content.admin.pages.generate-sitemap') }}" method="post">
+                    <form action="{{ route('module.pages.admin.pages.generate-sitemap') }}" method="post">
                         @csrf
                         <button
                             class="inline-flex items-center px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-colors duration-200 shadow-sm">
@@ -24,13 +24,13 @@
                             {{ __('Generate sitemap') }}
                         </button>
                     </form>
-                    @include('Content::admin.pages.form')
+                    @include('Pages::admin.pages.form')
                 </div>
             </div>
 
             <!-- Search and Filters -->
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm mb-6 p-4">
-                <form method="GET" action="{{ route('module.content.admin.pages.index') }}"
+                <form method="GET" action="{{ route('module.pages.admin.pages.index') }}"
                     class="flex flex-col md:flex-row gap-4">
                     <div class="flex-1">
                         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Search</label>
@@ -95,7 +95,7 @@
                             class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors duration-200">
                             <i class="mdi mdi-magnify mr-1"></i> {{ __('Filter') }}
                         </button>
-                        <a href="{{ route('module.content.admin.pages.index') }}"
+                        <a href="{{ route('module.pages.admin.pages.index') }}"
                             class="px-4 py-2 bg-gray-500 hover:bg-gray-600 text-white rounded-lg transition-colors duration-200">
                             <i class="mdi mdi-refresh mr-1"></i> {{ __('Reset') }}
                         </a>
@@ -191,13 +191,13 @@
                                     <!-- Actions -->
                                     <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                                         <div class="flex items-center justify-end gap-2">
-                                            <a href="{{ route('module.content.admin.pages.edit', $page->id) }}"
+                                            <a href="{{ route('module.pages.admin.pages.edit', $page->id) }}"
                                                 class="text-blue-600 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300 transition-colors"
                                                 title="Edit">
                                                 <i class="mdi mdi-pencil text-lg"></i>
                                             </a>
 
-                                            @include('Content::admin.pages.delete', [
+                                            @include('Pages::admin.pages.delete', [
                                                 'page' => $page,
                                             ])
 
@@ -351,49 +351,50 @@
 
 @push('js')
     <script nonce="{{ $nonce }}">
-        function openCreatePageModal() {
-            const modal = document.getElementById('createPageModal');
-            if (!modal) return;
-
-            modal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-
-            const input = document.getElementById('page_name');
-            if (input) {
-                setTimeout(() => input.focus(), 50);
-            }
-        }
-
-        function closeCreatePageModal() {
-            const modal = document.getElementById('createPageModal');
-            if (!modal) return;
-
-            modal.classList.add('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function confirmDelete(pageId, pageName) {
-            const modal = document.getElementById('deleteModal');
-            const nameElement = document.getElementById('deletePageName');
-            const form = document.getElementById('deleteForm');
-
-            if (!modal || !nameElement || !form) return;
-
-            nameElement.textContent = pageName;
-            form.action = `/admin/pages/${pageId}`;
-            modal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeDeleteModal() {
-            const modal = document.getElementById('deleteModal');
-            if (!modal) return;
-
-            modal.classList.add('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
         document.addEventListener('DOMContentLoaded', function() {
+            function openCreatePageModal() {
+                const modal = document.getElementById('createPageModal');
+                if (!modal) return;
+
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+
+                const input = document.getElementById('page_name');
+                if (input) {
+                    setTimeout(() => input.focus(), 50);
+                }
+            }
+
+            function closeCreatePageModal() {
+                const modal = document.getElementById('createPageModal');
+                if (!modal) return;
+
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function confirmDelete(pageId, pageName) {
+                const modal = document.getElementById('deleteModal');
+                const nameElement = document.getElementById('deletePageName');
+                const form = document.getElementById('deleteForm');
+
+                if (!modal || !nameElement || !form) return;
+
+                nameElement.textPages = pageName;
+                form.action = `/admin/pages/${pageId}`;
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeDeleteModal() {
+                const modal = document.getElementById('deleteModal');
+                if (!modal) return;
+
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+
+
             @if (($openCreateModal ?? false) || $errors->any())
                 openCreatePageModal();
             @endif

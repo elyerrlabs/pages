@@ -1,11 +1,11 @@
 <?php
 
-namespace Content\App\Console\Commands;
+namespace Pages\App\Console\Commands;
 
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use Content\App\Services\SitemapService;
+use Pages\App\Services\SitemapService;
 
 #[Signature('content:module:backup')]
 #[Description('Command description')]

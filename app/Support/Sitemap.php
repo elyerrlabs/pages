@@ -1,7 +1,7 @@
 <?php
-namespace Content\App\Support;
+namespace Pages\App\Support;
 
-final class Sitemap extends \Content\Vendor\Spatie\Sitemap\Sitemap
+final class Sitemap extends \Pages\Vendor\Spatie\Sitemap\Sitemap
 {
     /**
      * Render
@@ -11,6 +11,6 @@ final class Sitemap extends \Content\Vendor\Spatie\Sitemap\Sitemap
     {
         $tags = collect($this->tags)->unique('url')->filter();
         $stylesheetUrl = $this->stylesheetUrl;
-        return view('Content::sitemap.sitemap')->with(compact('tags', 'stylesheetUrl'))->render();
+        return view('Pages::sitemap.sitemap')->with(compact('tags', 'stylesheetUrl'))->render();
     }
 }
